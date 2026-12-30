@@ -15,9 +15,10 @@ test("保存済みの会話IDがあればresumeへ渡す", () => {
     sessionId: "123e4567-e89b-12d3-a456-426614174000",
   });
 
-  assert.deepEqual(invocation.args.slice(-3), [
+  assert.deepEqual(invocation.args.slice(-4), [
     "--resume",
     "123e4567-e89b-12d3-a456-426614174000",
+    "--allow-account-switch",
     BASE_INPUT.prompt,
   ]);
 });
@@ -26,6 +27,7 @@ test("保存済みの会話IDがなければ新規会話を開始する", () => 
   const invocation = buildClaudeInvocation({ ...BASE_INPUT, sessionId: null });
 
   assert.equal(invocation.args.includes("--resume"), false);
+  assert.equal(invocation.args.includes("--allow-account-switch"), false);
   assert.equal(invocation.args.at(-1), BASE_INPUT.prompt);
 });
 
