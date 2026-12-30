@@ -46,7 +46,11 @@ export function buildClaudeInvocation({
     systemPrompt,
   );
 
-  if (sessionId) args.push("--resume", sessionId);
+  if (sessionId) {
+    // Macのログイン先が変わると、CLIは別アカウントで始めた会話の再開を断る。
+    // 持ち主の指定（2026-12-30）で、確認を挟まず今のアカウントへ履歴を渡して続ける。
+    args.push("--resume", sessionId, "--allow-account-switch");
+  }
   args.push(buildClaudePrompt(prompt, imagePaths));
 
   return {
